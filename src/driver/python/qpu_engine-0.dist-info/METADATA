@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: qpu-engine
+Version: 0
+Summary: qpu-engine driver (unpacked files). Registers the torch.compile backend qpu as an entry point.

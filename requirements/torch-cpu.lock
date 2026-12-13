@@ -1,0 +1,6 @@
+# Supported PyTorch (D-18): a single PyTorch CPU index build. The plugin build and the test venv use this wheel.
+# Index: https://download.pytorch.org/whl/cpu  (the aarch64 build on PyPI is a CUDA build, so it is not used)
+# Hashes: manylinux_2_28_aarch64, cp311 and cp313 (index values as of 2026-12-03)
+torch==2.15.0+cpu \
+    --hash=sha256:97dc6b0a7cbad2109e615da3eac03df626c61e821e9486438b0248ba896178c6 \
+    --hash=sha256:ab35875b15ac536a645e165b296300fed71df7b4f2ddbae40c725ab08f0a5e78

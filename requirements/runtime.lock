@@ -1,0 +1,20 @@
+# Manager runtime dependencies. Resolved and pinned on python:3.13-slim (arm64) on 2026-12-03.
+# numpy is used by the HTTP secondary path (M4, B4.1) for calibration, weight quantization and .npy. ONNX is read by
+# src/manager/onnxpb.py without the onnx package (onnx + protobuf would push the runtime image past its 300 MB limit).
+# Versions match the torch venv (.cache/venv/torch-3.13).
+# Installed with --no-deps, so this list must be the complete dependency set (checked with pip check).
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+fastapi==0.165.0
+h11==0.16.0
+idna==3.20
+numpy==2.5.5
+opentelemetry-api==1.45.3
+pydantic==2.14.4
+pydantic_core==2.50.5
+starlette==1.10.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.55.0

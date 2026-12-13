@@ -1,0 +1,10 @@
+.git
+.cache
+data
+build
+**/__pycache__
+**/*.o
+**/*.so
+.env
+compose.override.yaml
+dist

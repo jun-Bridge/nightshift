@@ -1,0 +1,15 @@
+#!/bin/sh
+# qpu-smi launcher, installed by `sudo make install-smi` (or by hand from the offline bundle).
+# /run is mounted noexec on Raspberry Pi OS, so this file lives outside it. It runs the qpu_smi module from the
+# unfolded driver, so it needs no env.sh and works under watch: `watch -n 1 qpu-smi`.
+d=/run/qpu-engine/current/python
+if [ ! -d "$d" ]; then
+    echo "qpu-smi: the qpu-engine driver is not unfolded (start the qpu-engine container first)" >&2
+    exit 1
+fi
+export PYTHONPATH="$d${PYTHONPATH:+:$PYTHONPATH}"
+if [ -z "${QPU_RENDER_NODE:-}" ] && [ -r /run/qpu-engine/env.sh ]; then
+    QPU_RENDER_NODE=$(sed -n 's/^export QPU_RENDER_NODE=//p' /run/qpu-engine/env.sh)
+    export QPU_RENDER_NODE
+fi
+exec python3 -B -m qpu_smi "$@"

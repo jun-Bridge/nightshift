@@ -1,0 +1,4 @@
+Source: /usr/include/drm on the dev device (kernel 6.18.50+rpt-rpi-v8 UAPI, MIT). Kept as an unmodified pinned copy.
+9cc46d8e17a2b383bf0178dab54c7ffb19b58901cec7391b8bc08d6b025fa118  libqpu/include/drm/drm.h
+292c232238b3dafc4c199cf035f290d5f8bb97e4e33aeb56eaf5f9b8feeae2dc  libqpu/include/drm/drm_mode.h
+eafcaa1f22beedd040baa27912b506732bc32fed01b23a4b581148a267afbac3  libqpu/include/drm/v3d_drm.h

@@ -1,0 +1,2 @@
+[torch_dynamo_backends]
+qpu = qpu_engine._compile:backend

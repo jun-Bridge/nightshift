@@ -1,0 +1,62 @@
+# A single management container. The supervisor does detection and deployment as root and runs the manager as non-root.
+# All values are optional (.env.example). The offline bundle (make pack) uses deploy/compose.yaml, which differs only in
+# loading the image instead of building it.
+name: qpu-engine
+
+services:
+  qpu-engine:
+    build:
+      context: .
+      target: runtime
+    image: qpu-engine:runtime
+    container_name: qpu-engine
+    restart: unless-stopped
+    environment:
+      QPU_UID: ${QPU_UID:-}
+      QPU_GID: ${QPU_GID:-}
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - type: bind
+        source: /run/qpu-engine
+        target: /run/qpu-engine
+        bind:
+          create_host_path: true
+      - type: bind
+        source: /run/cdi
+        target: /run/cdi
+        bind:
+          create_host_path: true
+      - ./data:/data
+    ports:
+      - "127.0.0.1:${QPU_PORT:-4377}:4377"
+    mem_limit: ${QPU_MEM_LIMIT:-512m}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:4377/healthz', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - qpu_net
+
+networks:
+  qpu_net:
+    name: qpu_net
